@@ -13,7 +13,7 @@ authors = [{ name = "OpenForge contributors" }]
 dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic-settings>=2.5,<3", "httpx>=0.27,<1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.24,<1", "ruff>=0.8,<1", "mypy>=1.13,<2", "httpx>=0.27,<1"]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=1.5.0,<2", "ruff>=0.8,<1", "mypy>=1.13,<2", "httpx>=0.27,<1"]
 
 [tool.setuptools]
 packages = ["openforge_core", "openforge_ai", "openforge_agents", "openforge_robotics", "openforge_simulation", "openforge_vision", "openforge_automation", "openforge_plugins", "openforge_api", "openforge_sdk"]

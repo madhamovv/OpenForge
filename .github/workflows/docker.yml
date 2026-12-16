@@ -10,7 +10,7 @@ jobs:
   compose:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
       - run: docker compose config -q
       - run: docker build -f infrastructure/docker/api.Dockerfile -t openforge-api:ci .

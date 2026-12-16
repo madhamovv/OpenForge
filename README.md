@@ -26,7 +26,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open the dashboard at [http://localhost:3000](http://localhost:3000) and API documentation at [http://localhost:8000/docs](http://localhost:8000/docs). Compose binds published ports to localhost. PostgreSQL and Redis start as infrastructure services but are not consumed by the MVP API.
+Open the dashboard at [http://localhost:3000](http://localhost:3000) and API documentation at [http://localhost:18000/docs](http://localhost:18000/docs). Compose binds published ports to localhost. The API uses host port 18000 by default (`OPENFORGE_API_PORT` can change it). PostgreSQL and Redis start as infrastructure services but are not consumed by the MVP API.
 
 ### Run without Docker
 
@@ -50,8 +50,8 @@ Vite serves the dashboard at [http://localhost:5173](http://localhost:5173) and 
 ## Try the API
 
 ```bash
-curl http://localhost:8000/api/v1/status
-curl -X POST http://localhost:8000/api/v1/agents/run \
+curl http://localhost:18000/api/v1/status
+curl -X POST http://localhost:18000/api/v1/agents/run \
   -H 'Content-Type: application/json' \
   -d '{"agent_id":"demo","prompt":"Explain a safe robot startup checklist."}'
 ```

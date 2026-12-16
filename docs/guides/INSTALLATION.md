@@ -17,7 +17,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The dashboard is at `http://localhost:3000`, API at `http://localhost:8000`, OpenAPI UI at `/docs`. Compose binds all host ports to loopback. PostgreSQL and Redis are included for local infrastructure experimentation; this MVP's API uses in-memory runtime state and does not connect to them.
+The dashboard is at `http://localhost:3000`, API at `http://localhost:18000`, OpenAPI UI at `/docs`. Compose binds all host ports to loopback. PostgreSQL and Redis are included for local infrastructure experimentation; this MVP's API uses in-memory runtime state and does not connect to them.
 
 Stop containers with `docker compose down`. Add `-v` only if you intentionally want to remove local database/cache data volumes.
 
@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-The Vite server defaults to API `http://localhost:8000`. Change `VITE_API_BASE_URL` when serving the frontend from another origin and configure `OPENFORGE_CORS_ORIGINS` for the API.
+The Vite server defaults to API `http://localhost:8000`; Docker Compose builds the dashboard against `http://localhost:18000` by default. Set `OPENFORGE_API_PORT` before Compose if that port is occupied. Change `VITE_API_BASE_URL` when serving the frontend from another origin and configure `OPENFORGE_CORS_ORIGINS` for the API.
 
 ## AI provider setup
 

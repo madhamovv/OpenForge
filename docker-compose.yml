@@ -10,13 +10,15 @@ services:
       OPENFORGE_AI_BASE_URL: ${OPENFORGE_AI_BASE_URL:-https://api.openai.com/v1}
       OPENFORGE_CORS_ORIGINS: '["http://localhost:3000"]'
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${OPENFORGE_API_PORT:-18000}:8000"
     restart: unless-stopped
 
   dashboard:
     build:
       context: .
       dockerfile: infrastructure/docker/dashboard.Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:${OPENFORGE_API_PORT:-18000}
     depends_on:
       - api
     ports:

@@ -1,4 +1,4 @@
-const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000').replace(/\/$/, '');
+export const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000').replace(/\/$/, '');
 
 export type SystemStatus = {
   name: string;
@@ -11,7 +11,7 @@ export type Plugin = { name: string; loaded: string; type: string };
 export type Device = { device_id: string; kind: string; connected: string };
 
 async function get<T>(path: string): Promise<T> {
-  const response = await fetch(`${baseUrl}${path}`);
+  const response = await fetch(`${apiBaseUrl}${path}`);
   if (!response.ok) throw new Error(`API returned ${response.status}`);
   return response.json() as Promise<T>;
 }
@@ -21,7 +21,7 @@ export const api = {
   plugins: () => get<Plugin[]>('/api/v1/plugins'),
   devices: () => get<Device[]>('/api/v1/robotics/devices'),
   runAgent: async (prompt: string) => {
-    const response = await fetch(`${baseUrl}/api/v1/agents/run`, {
+    const response = await fetch(`${apiBaseUrl}/api/v1/agents/run`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt }),
     });

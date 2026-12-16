@@ -28,6 +28,10 @@ docker compose up --build
 
 Open the dashboard at [http://localhost:3000](http://localhost:3000) and API documentation at [http://localhost:18000/docs](http://localhost:18000/docs). Compose binds published ports to localhost. The API uses host port 18000 by default (`OPENFORGE_API_PORT` can change it). PostgreSQL and Redis start as infrastructure services but are not consumed by the MVP API.
 
+## GitHub Pages preview
+
+The dashboard has a static preview at [https://madhamovv.github.io/OpenForge/](https://madhamovv.github.io/OpenForge/) after the Pages workflow is enabled from the repository Pages settings. That preview uses clearly labeled deterministic mock data; GitHub Pages does not run the FastAPI backend. Use Docker Compose for live API, provider, plugin, and hardware integration.
+
 ### Run without Docker
 
 ```bash

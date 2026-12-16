@@ -21,6 +21,10 @@ The dashboard is at `http://localhost:3000`, API at `http://localhost:18000`, Op
 
 Stop containers with `docker compose down`. Add `-v` only if you intentionally want to remove local database/cache data volumes.
 
+## GitHub Pages preview
+
+The dashboard can be served as a static GitHub Pages site. It uses demo data only: GitHub Pages does not host the FastAPI service. To use agents with a configured AI provider, plugin discovery, or robotics devices, run the API with Docker Compose or another self-hosted deployment.
+
 ## Local Python and dashboard
 
 ```bash

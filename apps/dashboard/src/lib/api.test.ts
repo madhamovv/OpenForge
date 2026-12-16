@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { api } from './api';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules(); });
 
 describe('dashboard API client', () => {
   it('reads the service status from the versioned route', async () => {
@@ -19,4 +19,28 @@ describe('dashboard API client', () => {
       method: 'POST', body: JSON.stringify({ prompt: 'hello' }),
     }));
   });
+});
+
+it('uses visible deterministic data in static Pages preview mode', async () => {
+  vi.stubEnv('VITE_DEMO_MODE', 'true');
+  vi.resetModules();
+  const { api: previewApi, apiBaseUrl: previewApiBaseUrl, isDemoMode } = await import('./api');
+  vi.stubGlobal('fetch', vi.fn());
+  expect(isDemoMode).toBe(true);
+  expect(previewApiBaseUrl).toBe('');
+  await expect(previewApi.status()).resolves.toMatchObject({ name: 'OpenForge', ai_provider: 'mock' });
+  await expect(previewApi.runAgent('hello')).resolves.toMatchObject({ output: 'Preview response: hello' });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('provides preview-only device and plugin data without a backend', async () => {
+  vi.stubEnv('VITE_DEMO_MODE', 'true');
+  vi.resetModules();
+  const { api: previewApi } = await import('./api');
+  vi.stubGlobal('fetch', vi.fn());
+  await expect(previewApi.plugins()).resolves.toEqual([]);
+  await expect(previewApi.devices()).resolves.toEqual([
+    { device_id: 'preview-mock-1', kind: 'mock', connected: 'false' },
+  ]);
+  expect(fetch).not.toHaveBeenCalled();
 });

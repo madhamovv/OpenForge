@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openforge"
+version = "0.1.0"
+description = "Modular open-source ecosystem for AI agents, robotics, and automation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "OpenForge contributors" }]
+dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic-settings>=2.5,<3", "httpx>=0.27,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.24,<1", "ruff>=0.8,<1", "mypy>=1.13,<2", "httpx>=0.27,<1"]
+
+[tool.setuptools]
+packages = ["openforge_core", "openforge_ai", "openforge_agents", "openforge_robotics", "openforge_simulation", "openforge_vision", "openforge_automation", "openforge_plugins", "openforge_api", "openforge_sdk"]
+
+[tool.setuptools.package-dir]
+openforge_core = "packages/core/openforge_core"
+openforge_ai = "packages/ai/openforge_ai"
+openforge_agents = "packages/agents/openforge_agents"
+openforge_robotics = "packages/robotics/openforge_robotics"
+openforge_simulation = "packages/simulation/openforge_simulation"
+openforge_vision = "packages/vision/openforge_vision"
+openforge_automation = "packages/automation/openforge_automation"
+openforge_plugins = "packages/plugins/openforge_plugins"
+openforge_api = "apps/api/openforge_api"
+openforge_sdk = "sdk/python/openforge_sdk"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "packages/core:packages/ai:packages/agents:packages/robotics:packages/plugins:apps/api:sdk/python"

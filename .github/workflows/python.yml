@@ -1,0 +1,21 @@
+name: Python CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest -q
+      - run: ruff check .
+      - run: mypy apps/api/openforge_api packages/core/openforge_core packages/ai/openforge_ai packages/agents/openforge_agents packages/robotics/openforge_robotics sdk/python/openforge_sdk

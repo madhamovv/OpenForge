@@ -1,0 +1,54 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    environment:
+      OPENFORGE_AI_PROVIDER: ${OPENFORGE_AI_PROVIDER:-mock}
+      OPENFORGE_AI_API_KEY: ${OPENFORGE_AI_API_KEY:-}
+      OPENFORGE_AI_MODEL: ${OPENFORGE_AI_MODEL:-gpt-4o-mini}
+      OPENFORGE_AI_BASE_URL: ${OPENFORGE_AI_BASE_URL:-https://api.openai.com/v1}
+      OPENFORGE_CORS_ORIGINS: '["http://localhost:3000"]'
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/dashboard.Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:80"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openforge_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-openforge}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openforge} -d ${POSTGRES_DB:-openforge}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$${REDIS_PASSWORD:-openforge_dev_only}\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-openforge_dev_only}
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

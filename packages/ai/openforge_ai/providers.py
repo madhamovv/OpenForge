@@ -37,6 +37,7 @@ class OpenAICompatibleProvider:
         api_key: str,
         model: str,
         timeout: float = 30.0,
+        transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         parsed_url = urlparse(base_url)
         local_hosts = {"localhost", "127.0.0.1", "::1"}
@@ -52,12 +53,15 @@ class OpenAICompatibleProvider:
         self._api_key = api_key
         self._model = model
         self._timeout = timeout
+        self._transport = transport
 
     async def generate(self, prompt: str) -> str:
         if not prompt.strip():
             raise ValueError("Prompt cannot be empty")
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
+            async with httpx.AsyncClient(
+                timeout=self._timeout, transport=self._transport
+            ) as client:
                 response = await client.post(
                     self._url,
                     headers={"Authorization": f"Bearer {self._api_key}"},

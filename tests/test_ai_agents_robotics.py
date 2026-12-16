@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+
+import httpx
 import pytest
 from openforge_agents import AgentEngine
 from openforge_ai import MockProvider, OpenAICompatibleProvider
@@ -55,3 +58,22 @@ def test_openai_provider_accepts_local_http_endpoint() -> None:
         base_url="http://localhost:1234/v1", api_key="local", model="test"
     )
     assert provider._url == "http://localhost:1234/v1/chat/completions"
+
+
+@pytest.mark.asyncio
+async def test_openai_compatible_provider_sends_authenticated_chat_request() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/v1/chat/completions"
+        assert request.headers["Authorization"] == "Bearer test-key"
+        assert json.loads(request.content)["model"] == "test-model"
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": "  ready  "}}]}
+        )
+
+    provider = OpenAICompatibleProvider(
+        base_url="https://llm.example/v1",
+        api_key="test-key",
+        model="test-model",
+        transport=httpx.MockTransport(handler),
+    )
+    assert await provider.generate("hello") == "ready"
